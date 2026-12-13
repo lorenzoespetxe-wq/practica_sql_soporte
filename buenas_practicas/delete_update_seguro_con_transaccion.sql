@@ -4,7 +4,7 @@
 
 USE SoportePractica;
 
--- filtramos por los datos que nos dió para verificar
+-- filtramos por los datos que nos dio para verificar
 
 SELECT * FROM cargas 
 WHERE cliente_id = 13 AND surtidor_id = 4;
@@ -22,6 +22,7 @@ WHERE cliente_id = 13 AND surtidor_id = 4; -- tiene que devolver 2 en vez de 3
 ROLLBACK TRAN; -- porque luego necesitaremos ese duplicado, si no sería COMMIT
 
 -- Un poco más realista...
+
 -- Ticket: "Hola, soy Gabriel Fernández, de Córdoba. Anoche cargué 
 -- Súper en la estación del centro, eran como las nueve y media o 
 -- diez menos cuarto, pagué 36 mil pesos. En la app no me aparece 
@@ -29,7 +30,7 @@ ROLLBACK TRAN; -- porque luego necesitaremos ese duplicado, si no sería COMMIT
 
 -- primero voy a ubicar a Gabriel de Córdoba, así ya me manejo con su ID
 
--- para esta primera consulta evite todos los acentos y mayúsculas
+-- para esta primera consulta evité todos los acentos y mayúsculas
 -- si me familiarizo más con los datos tal vez no sea necesario
 SELECT * FROM clientes
 WHERE nombre LIKE '_abriel _ern_ndez' AND ciudad LIKE '%rdoba';
@@ -47,12 +48,12 @@ JOIN combustibles comb ON c.combustible_id = comb.id
 WHERE c.cliente_id = 3 AND s.estacion_id = 1
 ORDER BY fecha DESC;
 
--- hoy es 12, y no tenemos ningún pedido el 11, el más reciente es 
+-- hoy es 12, y no tenemos ninguna carga el 11, el más reciente es 
 -- el 10, pero es de gasoil, no coincide con lo que me consulta el cliente.
 
--- ahora tengo primero que nada preguntarle si pago en efectivo o con la 
--- app, porque si pago en efectivo entonces puede que no se haya identificado
--- y por eso no le sumaran los puntos, de hecho voy a revisar si hay una 
+-- ahora tengo primero que nada preguntarle si pagó en efectivo o con la 
+-- app, porque si pagó en efectivo entonces puede que no se haya identificado
+-- y por eso no le sumaron los puntos, de hecho voy a revisar si hay una 
 -- carga con cliente_id = NULL de esos datos
 
 SELECT TOP 10 c.id, c.cliente_id, s.estacion_id, c.fecha, c.total, comb.nombre  FROM cargas c
@@ -61,8 +62,8 @@ JOIN combustibles comb ON c.combustible_id = comb.id
 WHERE c.cliente_id IS NULL AND s.estacion_id = 1 AND comb.nombre = 'Súper'
 ORDER BY fecha DESC;
 
--- encontramos la carga, lo esperable es que el cliente me diga que si, 
--- que pago en efectivo y se olvido de identificarse. Si me dice que pagó
+-- encontramos la carga, lo esperable es que el cliente me diga que sí, 
+-- que pagó en efectivo y se olvidó de identificarse. Si me dice que pagó
 -- con la app tengo que comunicar la situación para que se revise su
 -- correcto funcionamiento.
 
