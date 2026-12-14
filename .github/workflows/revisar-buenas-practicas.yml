@@ -1,0 +1,14 @@
+name: Revisar buenas practicas
+
+on: push
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Cada script usa una transaccion
+        run: |
+          for archivo in buenas_practicas/*.sql; do
+            grep -q "BEGIN TRAN" "$archivo" || { echo "Falta BEGIN TRAN en $archivo"; exit 1; }
+          done
